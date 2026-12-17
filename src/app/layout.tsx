@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   title: "AEA Club — Voice of Engineers",
   description:
     "AEA Club — Voice of Engineers. A multidisciplinary engineering community building what is next.",
-  icons: { icon: "/brand/favicon-64.png", apple: "/brand/logo-badge.png" },
+  icons: { icon: "/brand/favicon-64.png", apple: "/brand/apple-touch-icon.png" },
   openGraph: {
     title: "AEA Club — Voice of Engineers",
     description:

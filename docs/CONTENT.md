@@ -99,12 +99,13 @@ Photos are shown in greyscale with a cobalt tint to match the theme, so any colo
 
 | File | Used for |
 |---|---|
-| `public/brand/logo-lockup.png` | Nav and footer (gear mark + ΛEΛ wordmark, transparent background) |
-| `public/brand/logo-badge.png` | Apple touch icon and social-share image |
+| `public/brand/logo-lockup.png` | Nav and footer (gear mark + ΛEΛ wordmark, transparent background, 1071 × 391) |
+| `public/brand/logo-badge.png` | Social-share image (512 × 512, round, transparent corners) |
+| `public/brand/apple-touch-icon.png` | iOS home-screen icon (180 × 180) |
 | `public/brand/favicon-64.png` | Browser tab icon |
-| `docs/brand/aea-logo-original.png` | Original artwork (400 × 400, black background) the above were cut from |
+| `docs/brand/aea-logo-original.png` | Original artwork (1254 × 1254, black background) the above were cut from |
 
-If a higher-resolution or SVG logo becomes available, replace `logo-lockup.png` (and update `width`/`height` in `Logo` in `site-nav.tsx` to the new aspect ratio).
+The lockup is 1071 × 391 px with the dark background removed. If the artwork changes, regenerate the files from the original and update `width`/`height` in `Logo` (`site-nav.tsx`) to the new size. An SVG version would be ideal if one is ever made.
 
 ## Page title and sharing preview
 

@@ -13,8 +13,8 @@ export function Logo({ className }: { className?: string }) {
       <Image
         src="/brand/logo-lockup.png"
         alt="AEA — All Engineers Association"
-        width={334}
-        height={125}
+        width={1071}
+        height={391}
         preload
         unoptimized
         className="h-full w-auto"
