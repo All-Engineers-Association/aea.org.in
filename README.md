@@ -20,7 +20,7 @@ A single-page site that introduces the club, its six engineering departments, up
 | **Framework** | [Next.js 16](https://nextjs.org) (App Router) · React 19 · TypeScript (strict) |
 | **Styling** | [Tailwind CSS v4](https://tailwindcss.com) with custom design tokens |
 | **Fonts** | Anton (display) and Geist (text), self-hosted via `next/font/local` |
-| **Hosting** | Built for [Vercel](https://vercel.com) (any Node 24+ host works) |
+| **Hosting** | [Vercel](https://vercel.com), deployed from GitHub Actions on every push to `main` |
 
 ## Getting started
 
@@ -82,13 +82,24 @@ For colours, spacing, animations and components, see **[docs/DESIGN.md](docs/DES
 
 ## Deployment
 
-The site is a fully static page and deploys to Vercel with zero configuration:
+Production: **https://aeaorgin.vercel.app** (Vercel project `aea.org.in` under *Ayush CH's projects*).
 
-1. Import `All-Engineers-Association/aea.org.in` in Vercel.
-2. Framework preset: **Next.js**. Install command `pnpm install`, build command `pnpm build` (both auto-detected).
-3. Add the domain `aea.org.in` under *Settings → Domains*.
+**Every push to `main` deploys automatically.** The `deploy` job in `.github/workflows/ci.yml` runs after lint, typecheck and build pass, and ships the build to Vercel production with the Vercel CLI. Pull requests run the checks only.
 
-`metadataBase` in `src/app/layout.tsx` is set to `https://aea.org.in`; change it if the site is served from another domain so social-share images resolve correctly.
+> Why not Vercel's built-in GitHub integration? This repo is private and owned by an organization, which Vercel's free Hobby plan can't connect. Deploying from GitHub Actions avoids that; switching to the native integration would require Vercel Pro or a public repo.
+
+**Setup (already done — only needed if it breaks):**
+
+- Repository secret `VERCEL_TOKEN`: a token from https://vercel.com/account/tokens, scoped to *Ayush CH's projects*. Add or rotate it with `gh secret set VERCEL_TOKEN --repo All-Engineers-Association/aea.org.in`.
+- `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` are set in the workflow; they come from `.vercel/project.json` after `vercel link`.
+
+**Manual deploy** (from a machine logged in with `vercel login`):
+
+```bash
+vercel deploy --prod
+```
+
+**Custom domain:** add `aea.org.in` in the Vercel project under *Settings → Domains* and create the DNS record Vercel shows at the domain registrar. `metadataBase` in `src/app/layout.tsx` is already set to `https://aea.org.in` so social-share images resolve once the domain is live.
 
 ## Known limitations
 
@@ -100,7 +111,7 @@ The site is a fully static page and deploys to Vercel with zero configuration:
 
 1. Create a branch from `main` (`feat/…`, `fix/…`, `content/…`).
 2. Make your change and run `pnpm check`.
-3. Open a pull request — CI runs the same check.
+3. Open a pull request — CI runs the same check. Merging to `main` deploys to production.
 
 Questions: **supportaeac@gmail.com**
 
