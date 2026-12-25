@@ -169,9 +169,9 @@ export const team = {
     {
       initials: "BB",
       name: "Bethin Baishya",
-      role: "05 / Event Coordinator",
-      tags: ["Events", "Logistics"],
-      bio: "Orchestrating impactful events — from workshops and hackathons to seminars and membership drives.",
+      role: "05 / Corporate Lead",
+      tags: ["Sponsors", "Industry"],
+      bio: "Building AEA’s links with companies and sponsors — partnerships, industry talks and opportunities for members.",
     },
   ] as { initials: string; name: string; role: string; tags: string[]; bio: string; linkedin?: string }[],
 };
