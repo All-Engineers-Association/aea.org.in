@@ -4,7 +4,7 @@
 /** Public site address for links and images (email clients can't load localhost). */
 function siteUrl(): string {
   const configured = process.env.BETTER_AUTH_URL;
-  if (configured && !/localhost|127\.0\.0\.1/.test(configured)) return configured.replace(/\/$/, "");
+  if (configured && URL.canParse(configured) && !/localhost|127\.0\.0\.1/.test(configured)) return configured.replace(/\/$/, "");
   return "https://aeaorgin.vercel.app";
 }
 
