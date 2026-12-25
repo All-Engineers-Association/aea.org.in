@@ -85,7 +85,12 @@ export const about = {
     "We connect mechanical minds with software builders, circuit hackers with civil thinkers, and every curious engineer in between. Through projects, workshops, mentorship, and a little healthy chaos, we make room for ideas to become real.",
   ],
   cta: "See our orbit",
-  visual: { title: "Six disciplines.", subtitle: "One association." },
+  image: {
+    src: img("about-team.jpg"),
+    alt: "AEA members in shirts and ties presenting on stage in front of a screen showing the AEA logo",
+    width: 1448,
+    height: 894,
+  },
 };
 
 export const stats = {

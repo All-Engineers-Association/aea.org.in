@@ -180,31 +180,16 @@ export function About() {
             {a.cta}
           </ButtonLink>
         </div>
-        <div className="aea-member-card relative flex w-full flex-col items-center justify-center gap-6 overflow-hidden rounded-[20px] px-5 py-10 text-center tab:h-[420px] tab:gap-8 desk:h-[520px] desk:flex-1">
-          <div aria-hidden="true" className="aea-card-grid pointer-events-none absolute inset-0" />
+        <figure className="relative w-full overflow-hidden rounded-[20px] shadow-[0_24px_60px_-30px_rgba(7,11,20,0.55)] desk:flex-1">
           <Image
-            src="/brand/logo-badge.png"
-            alt=""
-            width={112}
-            height={112}
-            className="relative size-20 rounded-full shadow-[0_0_0_8px_rgba(198,244,50,0.08),0_0_60px_rgba(51,85,255,0.35)] tab:size-28"
+            src={a.image.src}
+            alt={a.image.alt}
+            width={a.image.width}
+            height={a.image.height}
+            sizes="(min-width: 1200px) 560px, 100vw"
+            className="h-auto w-full"
           />
-          <p className="relative font-display text-[34px] leading-[0.95] text-white uppercase tab:text-[44px]">
-            {a.visual.title}
-            <br />
-            <span className="text-aea-accent">{a.visual.subtitle}</span>
-          </p>
-          <ul className="relative grid w-full max-w-[420px] grid-cols-2 gap-2 tab:grid-cols-3">
-            {c.departments.items.map((d) => (
-              <li
-                key={d.name}
-                className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-2 text-[12px] leading-[1.3] font-medium whitespace-nowrap text-white/85 tab:text-[13px]"
-              >
-                {d.name}
-              </li>
-            ))}
-          </ul>
-        </div>
+        </figure>
       </Reveal>
     </Section>
   );

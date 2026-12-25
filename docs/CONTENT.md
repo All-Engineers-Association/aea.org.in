@@ -91,8 +91,9 @@ The two dropdowns come from `DEPARTMENTS` and `YEARS` in `src/lib/member-options
 | File | Used for | Recommended size |
 |---|---|---|
 | `public/images/hero-auditorium.jpg` | Hero photo | ≥ 2048 × 900, landscape |
+| `public/images/about-team.jpg` | "Who we are" photo (shown in full colour, at its own shape) | ≥ 1100 px wide, landscape |
 
-Photos are shown in greyscale with a cobalt tint to match the theme, so any colour photo will fit. To replace one, overwrite the file with the same name, or add a new file and update `img("…")` (and the `alt` text) in `content.ts`. Keep files under ~400 KB; Next.js serves resized, modern formats automatically.
+The hero photo is shown in greyscale with a cobalt tint to match the theme; the "Who we are" photo is shown as is. To replace one, overwrite the file with the same name, or add a new file and update `img("…")` (and the `alt` text) in `content.ts`. Keep files under ~400 KB; Next.js serves resized, modern formats automatically.
 
 ## Logo and icons
 

@@ -138,7 +138,7 @@ vercel deploy --prod
 
 ## Known limitations
 
-- **Placeholder photo.** `public/images/hero-auditorium.jpg` is a stock photo, not AEA's. Replace it with an AEA photo (see docs/CONTENT.md). The "Who we are" panel is a designed graphic, not a photo.
+- **Placeholder photo.** `public/images/hero-auditorium.jpg` is a stock photo, not AEA's. Replace it with an AEA photo (see docs/CONTENT.md). The "Who we are" photo (`about-team.jpg`) is AEA's own.
 - **Projects** link out to the members-only portal on the previous site (`aea-club-website.vercel.app/projects.html`).
 
 ## Members
