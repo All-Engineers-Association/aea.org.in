@@ -88,8 +88,6 @@ export const about = {
   image: {
     src: img("about-team.jpg"),
     alt: "AEA members in shirts and ties presenting on stage in front of a screen showing the AEA logo",
-    width: 1448,
-    height: 894,
   },
 };
 

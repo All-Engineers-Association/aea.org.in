@@ -163,8 +163,8 @@ export function About() {
   const a = c.about;
   return (
     <Section id="story" className="pt-4 pb-16 tab:pt-6 tab:pb-[88px] desk:pt-10 desk:pb-[120px]">
-      <Reveal className="flex flex-col gap-8 rounded-[32px] bg-aea-paper px-6 py-7 tab:gap-10 tab:p-12 desk:flex-row desk:items-center desk:gap-12 desk:p-14">
-        <div className="flex flex-col items-start gap-7 desk:w-[440px] desk:shrink-0">
+      <Reveal className="flex flex-col gap-8 rounded-[32px] bg-aea-paper px-6 py-7 tab:gap-10 tab:p-12 desk:flex-row desk:items-center desk:gap-16 desk:p-16">
+        <div className="flex flex-col items-start gap-7 desk:flex-1">
           <Eyebrow tone="light">{a.eyebrow}</Eyebrow>
           <SectionTitle as="h2" className="text-aea-ink">
             {a.title}
@@ -180,14 +180,13 @@ export function About() {
             {a.cta}
           </ButtonLink>
         </div>
-        <figure className="relative w-full overflow-hidden rounded-[20px] shadow-[0_24px_60px_-30px_rgba(7,11,20,0.55)] desk:min-w-0 desk:flex-1">
+        <figure className="relative h-[280px] w-full overflow-hidden rounded-[20px] tab:h-[420px] desk:h-[520px] desk:flex-1">
           <Image
             src={a.image.src}
             alt={a.image.alt}
-            width={a.image.width}
-            height={a.image.height}
-            sizes="(min-width: 1200px) 760px, 100vw"
-            className="h-auto w-full"
+            fill
+            sizes="(min-width: 1200px) 544px, 100vw"
+            className="object-cover object-[62%_50%]"
           />
         </figure>
       </Reveal>
