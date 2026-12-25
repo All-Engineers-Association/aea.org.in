@@ -31,7 +31,7 @@ export const hero = {
   badge: "All Engineers Association · Siliguri, West Bengal",
   title: "Build what moves tomorrow.",
   lead: "One association. Every discipline. A living network of engineers turning curiosity into capability — and capability into impact.",
-  image: { src: img("hero-auditorium.jpg"), alt: "Rows of empty chairs in a dark auditorium" },
+  image: { src: img("hero-team.jpg"), alt: "Five AEA members in suits and ties presenting on stage in front of the AEA logo" },
   facts: ["500+ minds in motion", "Curious by default", "Built across boundaries", "Ready for what’s next"],
 };
 
@@ -86,8 +86,8 @@ export const about = {
   ],
   cta: "See our orbit",
   image: {
-    src: img("about-team.jpg"),
-    alt: "AEA members in shirts and ties presenting on stage in front of a screen showing the AEA logo",
+    src: img("about-presentation.jpg"),
+    alt: "An AEA member presenting a slide titled “Five Platforms → One Home”, showing LinkedIn, LeetCode, GitHub, Kaggle and Google Scholar feeding into AEA",
   },
 };
 

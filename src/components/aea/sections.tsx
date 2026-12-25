@@ -72,7 +72,7 @@ export function Hero() {
             fill
             preload
             sizes="(min-width: 1360px) 1280px, 100vw"
-            className="object-cover grayscale"
+            className="object-cover object-[42%_30%] grayscale"
           />
           <div aria-hidden="true" className="absolute inset-0 bg-aea-cobalt opacity-55 mix-blend-color" />
           <div
@@ -80,8 +80,9 @@ export function Hero() {
             className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,11,20,0)_40%,rgba(7,11,20,0.85)_100%)]"
           />
           <ul className="relative flex flex-wrap items-center gap-2.5">
-            {h.facts.map((f) => (
-              <li key={f}>
+            {h.facts.map((f, i) => (
+              // Phones show two chips so they don't cover the faces in the photo.
+              <li key={f} className={i >= 2 ? "max-tab:hidden" : undefined}>
                 <Chip>{f}</Chip>
               </li>
             ))}
@@ -186,7 +187,7 @@ export function About() {
             alt={a.image.alt}
             fill
             sizes="(min-width: 1200px) 544px, 100vw"
-            className="object-cover object-[62%_50%]"
+            className="object-cover object-[30%_50%]"
           />
         </figure>
       </Reveal>
