@@ -273,31 +273,48 @@ export function Event() {
   const e = c.event;
   return (
     <Section id="events">
-      <SplitHeader
-        title={
-          <>
+      <div className="grid grid-cols-1 gap-10 tab:gap-14 desk:grid-cols-[minmax(0,1fr)_420px] desk:items-start desk:gap-16">
+        <div className="flex flex-col gap-10 tab:gap-12">
+          <Reveal className="flex flex-col items-start gap-6">
             <Eyebrow>{e.eyebrow}</Eyebrow>
-            <SectionTitle>{e.title}</SectionTitle>
-          </>
-        }
-        aside={
-          <>
-            <p className={text.body}>{e.body}</p>
+            <div className="flex flex-col gap-3">
+              <SectionTitle>{e.title}</SectionTitle>
+              <p className={cn(text.displaySm, "text-aea-accent")}>{e.subtitle}</p>
+            </div>
+            <p className={cn(text.body, "max-w-[560px]")}>{e.body}</p>
+            <ul className="flex flex-wrap gap-2">
+              {e.badges.map((b) => (
+                <li key={b}>
+                  <Chip>{b}</Chip>
+                </li>
+              ))}
+            </ul>
             <ButtonLink href={c.links.notify} variant="secondary">
               {e.cta}
             </ButtonLink>
-          </>
-        }
-        asideClassName="tab:w-[460px] tab:shrink"
-      />
-      <Reveal delay={0.1} className="aea-stagger grid grid-cols-1 gap-6 tab:grid-cols-3 tab:gap-8">
-        {e.details.map((d) => (
-          <div key={d.label} className="flex flex-col gap-2 aea-rule-t [--aea-rule:rgba(198,244,50,0.6)] pt-5 tab:gap-3 tab:pt-6">
-            <p className={cn(text.label, "text-aea-accent")}>{d.label}</p>
-            <p className={cn(text.displaySm, "text-white")}>{d.value}</p>
-          </div>
-        ))}
-      </Reveal>
+          </Reveal>
+          <Reveal delay={0.1} className="aea-stagger grid grid-cols-1 gap-6 tab:grid-cols-2 tab:gap-x-8 tab:gap-y-10">
+            {e.details.map((d) => (
+              <div key={d.label} className="flex flex-col gap-2 aea-rule-t [--aea-rule:rgba(198,244,50,0.6)] pt-5 tab:gap-3 tab:pt-6">
+                <p className={cn(text.label, "text-aea-accent")}>{d.label}</p>
+                <p className={cn(text.displaySm, "text-white")}>{d.value}</p>
+                {"note" in d && d.note ? <p className={cn(text.small, "text-aea-muted")}>{d.note}</p> : null}
+              </div>
+            ))}
+          </Reveal>
+          <p className={cn(text.small, "-mt-4 text-aea-muted tab:-mt-6")}>{e.speakerCredentials}</p>
+        </div>
+        <Reveal delay={0.15} as="figure" className="mx-auto w-full max-w-[420px] desk:sticky desk:top-[120px]">
+          <Image
+            src={e.poster.src}
+            alt={e.poster.alt}
+            width={e.poster.width}
+            height={e.poster.height}
+            sizes="(min-width: 1200px) 420px, (min-width: 810px) 420px, 100vw"
+            className="h-auto w-full rounded-[24px] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)]"
+          />
+        </Reveal>
+      </div>
       <Reveal delay={0.15} className="flex flex-col gap-4">
         <p className={cn(text.label, "text-aea-muted")}>{e.past.label}</p>
         <ul className="grid grid-cols-1 gap-3 tab:grid-cols-2 desk:grid-cols-3">

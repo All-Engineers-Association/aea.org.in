@@ -104,15 +104,25 @@ export const stats = {
 };
 
 export const event = {
-  eyebrow: "On the radar · Upcoming event",
+  eyebrow: "On the radar · Upcoming webinar",
   title: "Vision to Venture",
-  body: "A webinar with startup founder Abhishek Gupta on taking an idea from a vision to a real venture. Bring your questions.",
+  subtitle: "From idea to startup",
+  body: "Abhishek Gupta, CEO of Sargvision, on turning an idea into a startup — with practical advice straight from a founder.",
+  badges: ["Totally free", "Free e-certificates for all participants"],
   cta: "Get notified",
   details: [
-    { label: "Format", value: "Webinar" },
-    { label: "Speaker", value: "Abhishek Gupta" },
-    { label: "When", value: "Date TBA" },
+    { label: "Date", value: "30 Dec 2026" },
+    { label: "Time", value: "6:45 PM onwards" },
+    { label: "Speaker", value: "Abhishek Gupta", note: "CEO · Sargvision" },
+    { label: "Format", value: "Online webinar" },
   ],
+  speakerCredentials: "NVIDIA Certified AI Professional · Erasmus Mundus Scholar (EU) · NASA Space Apps Global Nominee",
+  poster: {
+    src: img("event-vision-to-venture.jpg"),
+    alt: "Poster: AEA presents Vision to Venture, from idea to startup, with Abhishek Gupta, CEO of Sargvision. 30 Dec 2026, 6:45 PM onwards. Totally free, with free e-certificates for all participants.",
+    width: 1022,
+    height: 1280,
+  },
   past: {
     label: "Past events",
     items: [{ title: "Google Gemini Session", kind: "Session", body: "A session on Google’s Gemini AI models." }],
