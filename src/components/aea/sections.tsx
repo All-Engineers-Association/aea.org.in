@@ -619,8 +619,8 @@ export function SiteFooter() {
         </div>
       </div>
       <div aria-hidden="true" className="w-full [container-type:inline-size]">
-        <p className="text-center font-display text-[calc(100cqw*300/1092)] leading-[0.86] whitespace-nowrap text-white select-none">
-          AEA
+        <p className="text-center font-display text-[calc(100cqw/10.4)] leading-[0.86] whitespace-nowrap text-white select-none">
+          ALL ENGINEERS ASSOCIATION
         </p>
       </div>
     </footer>
