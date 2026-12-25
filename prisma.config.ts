@@ -11,7 +11,7 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    // Migrations need a direct (non-pooled) connection; fall back to DATABASE_URL locally.
-    url: process.env.DIRECT_DATABASE_URL ?? process.env.DATABASE_URL,
+    // Migrations need a direct (non-pooled) connection; fall back to DATABASE_URL (also when empty).
+    url: process.env.DIRECT_DATABASE_URL || process.env.DATABASE_URL,
   },
 });

@@ -119,9 +119,9 @@ Production: **https://aeaorgin.vercel.app** (Vercel project `aea.org.in` under *
 
 > Why not Vercel's built-in GitHub integration? This repo is private and owned by an organization, which Vercel's free Hobby plan can't connect. Deploying from GitHub Actions avoids that; switching to the native integration would require Vercel Pro or a public repo.
 
-Before deploying, the workflow applies any new database migrations (`pnpm db:deploy`) using the production variables from Vercel. It skips this step while `DATABASE_URL` isn't set there.
+Before deploying, the workflow applies any new database migrations (`pnpm db:deploy`). Vercel doesn't pass "Sensitive" variables to the workflow, so it reads the database URL from a **GitHub Actions secret**: add `DIRECT_DATABASE_URL` (or `DATABASE_URL`) under *Settings → Secrets and variables → Actions*. The step is skipped while neither secret is set.
 
-**Environment variables on Vercel** (*Settings → Environment Variables*, Production): `DATABASE_URL` (pooled), `DIRECT_DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `RESEND_API_KEY`, `EMAIL_FROM`, and the four `NEXT_PUBLIC_FIREBASE_*` values for Google sign-in (redeploy after changing those: they are built into the page). See `.env.example` for what each one is.
+**Environment variables on Vercel** (*Settings → Environment Variables*, Production): `DATABASE_URL` (pooled), `DIRECT_DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `RESEND_API_KEY`, `EMAIL_FROM`, and the four `NEXT_PUBLIC_FIREBASE_*` values for Google sign-in. The Firebase values are built into the page, so don't mark them Sensitive (the build would only see a placeholder) and redeploy after changing them. Server-only values (database, auth secret, Resend) can be Sensitive. See `.env.example` for what each one is.
 
 **Setup (already done — only needed if it breaks):**
 

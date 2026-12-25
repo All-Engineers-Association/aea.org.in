@@ -67,15 +67,15 @@ jobs:
       - name: Pull Vercel project settings
         run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
 
-      # Applies new migrations from prisma/migrations with the production database
-      # variables pulled above. Skipped until DATABASE_URL is set on Vercel.
+      # Applies new migrations from prisma/migrations to the production database.
+      # Vercel won't hand "Sensitive" values to `vercel pull`, so the URL comes from a
+      # GitHub Actions secret instead (Settings → Secrets → Actions). Skipped until it's set.
       - name: Apply database migrations
+        env:
+          DIRECT_DATABASE_URL: ${{ secrets.DIRECT_DATABASE_URL || secrets.DATABASE_URL }}
         run: |
-          set -a
-          . .vercel/.env.production.local
-          set +a
-          if [ -z "${DATABASE_URL:-}" ]; then
-            echo "DATABASE_URL isn't set on Vercel yet; skipping migrations."
+          if [ -z "${DIRECT_DATABASE_URL:-}" ]; then
+            echo "::warning::No DIRECT_DATABASE_URL or DATABASE_URL secret in GitHub; skipping migrations."
             exit 0
           fi
           pnpm install --frozen-lockfile
