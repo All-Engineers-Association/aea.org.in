@@ -22,14 +22,14 @@ const geist = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aea.org.in"),
-  title: "AEA Club — Voice of Engineers",
+  title: "All Engineers Association (AEA) — Voice of Engineers",
   description:
-    "AEA Club — Voice of Engineers. A multidisciplinary engineering community building what is next.",
+    "All Engineers Association (AEA) — Voice of Engineers. A multidisciplinary engineering association building what is next.",
   icons: { icon: "/brand/favicon-64.png", apple: "/brand/apple-touch-icon.png" },
   openGraph: {
-    title: "AEA Club — Voice of Engineers",
+    title: "All Engineers Association (AEA) — Voice of Engineers",
     description:
-      "AEA Club — Voice of Engineers. A multidisciplinary engineering community building what is next.",
+      "All Engineers Association (AEA) — Voice of Engineers. A multidisciplinary engineering association building what is next.",
     images: ["/brand/logo-badge.png"],
   },
 };
