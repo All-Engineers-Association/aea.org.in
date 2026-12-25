@@ -377,6 +377,9 @@ body::after {
   .aea-spot {
     transform: none !important;
   }
+  .aea-skeleton {
+    animation: none !important;
+  }
 }
 /* Membership card (join form, signed in): navy-to-cobalt fill with a faint blueprint grid */
 .aea-member-card {
@@ -389,4 +392,20 @@ body::after {
   background-size: 22px 22px;
   -webkit-mask-image: radial-gradient(120% 90% at 85% 0%, #000 20%, transparent 75%);
   mask-image: radial-gradient(120% 90% at 85% 0%, #000 20%, transparent 75%);
+}
+
+/* Loading placeholder: soft light sweeping across a faint block */
+.aea-skeleton {
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.11) 50%, rgba(255, 255, 255, 0.05) 100%);
+  background-size: 200% 100%;
+  animation: aea-skeleton 1.4s ease-in-out infinite;
+}
+@keyframes aea-skeleton {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
 }

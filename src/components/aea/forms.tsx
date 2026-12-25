@@ -559,9 +559,59 @@ export function JoinForm({
   ) : null;
 
   if (step === "loading") {
+    // Same blocks and heights as the sign-in step, so the card doesn't jump when it loads.
+    const c = copy.signIn;
+    const bone = "aea-skeleton box-decoration-clone text-transparent select-none";
     return (
-      <div className={cn(card, "min-h-[320px] items-center justify-center")} aria-busy="true">
-        <p className={muted}>{copy.working}</p>
+      <div className={card} role="status" aria-busy="true" aria-live="polite">
+        <span className="sr-only">{copy.working}</span>
+        <div aria-hidden="true" className="contents">
+          <div className="grid grid-cols-2 gap-3">
+            {copy.steps.map((label) => (
+              <div key={label} className="flex flex-col gap-2">
+                <span className="aea-skeleton h-1" />
+                <span className="flex text-[12px] leading-[1.3] font-semibold tracking-[0.12em] uppercase">
+                  <span className={bone}>00 {label}</span>
+                </span>
+              </div>
+            ))}
+          </div>
+          <div className="flex flex-col gap-2">
+            <p className="text-[20px] leading-[1.2] font-medium">
+              <span className={bone}>{c.title}</span>
+            </p>
+            <p className={muted}>
+              <span className={bone}>{c.body}</span>
+            </p>
+          </div>
+          <span className="aea-skeleton h-[52px] w-full" />
+          <div className="flex items-center gap-4 text-[13px] leading-[1.45]">
+            <span className="h-px flex-1 bg-white/10" />
+            <span className={bone}>{c.or}</span>
+            <span className="h-px flex-1 bg-white/10" />
+          </div>
+          <div className="flex flex-col gap-2">
+            <span className={labelText}>
+              <span className={bone}>{c.emailLabel}</span>
+            </span>
+            <span className="aea-skeleton h-[52px] w-full rounded-[14px]" />
+          </div>
+          <span className={buttonClass("primary", "aea-skeleton w-full text-transparent! shadow-none!")}>{c.sendCode}</span>
+          <div className="flex flex-col gap-3 border-t border-white/10 pt-5 text-[13px] leading-[1.5]">
+            <p className="flex items-start gap-2.5">
+              <span className="aea-skeleton mt-[3px] size-4 shrink-0" />
+              <span>
+                <span className={bone}>{c.oldMemberHint}</span>
+              </span>
+            </p>
+            <p className="flex items-start gap-2.5">
+              <span className="aea-skeleton mt-[2px] size-4 shrink-0" />
+              <span>
+                <span className={bone}>{c.privacy}</span>
+              </span>
+            </p>
+          </div>
+        </div>
       </div>
     );
   }
