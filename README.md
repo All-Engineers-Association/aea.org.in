@@ -113,7 +113,7 @@ For colours, spacing, animations and components, see **[docs/DESIGN.md](docs/DES
 
 ## Deployment
 
-Production: **https://aeaorgin.vercel.app** (Vercel project `aea.org.in` under *Ayush CH's projects*).
+Production: **https://aea.org.in** (Vercel project `aea.org.in` under *Ayush CH's projects*; also reachable at `aeaorgin.vercel.app`).
 
 **Every push to `main` deploys automatically.** The `deploy` job in `.github/workflows/ci.yml` runs after lint, typecheck and build pass, and ships the build to Vercel production with the Vercel CLI. Pull requests run the checks only.
 

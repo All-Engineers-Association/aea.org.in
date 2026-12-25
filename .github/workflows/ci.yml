@@ -44,7 +44,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: production
-      url: https://aeaorgin.vercel.app
+      url: https://aea.org.in
     env:
       VERCEL_ORG_ID: team_2NMfWQdvF8vq8UUL4GEh8xXQ
       VERCEL_PROJECT_ID: prj_S7foeowsm83ewTPggHJlZBMgLVy8

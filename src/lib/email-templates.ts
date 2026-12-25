@@ -5,7 +5,7 @@
 function siteUrl(): string {
   const configured = process.env.BETTER_AUTH_URL;
   if (configured && URL.canParse(configured) && !/localhost|127\.0\.0\.1/.test(configured)) return configured.replace(/\/$/, "");
-  return "https://aeaorgin.vercel.app";
+  return "https://aea.org.in";
 }
 
 const c = {
