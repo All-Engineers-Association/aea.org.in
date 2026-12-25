@@ -8,18 +8,21 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# AEA Club website — agent guide
+# AEA website — agent guide
 
-Single-page marketing site for AEA Club (All Engineers Association), built with Next.js 16 (App Router), React 19, TypeScript (strict) and Tailwind CSS v4. Read `README.md` and `docs/` before making changes.
+Single-page marketing site for the All Engineers Association (AEA), built with Next.js 16 (App Router), React 19, TypeScript (strict) and Tailwind CSS v4. Read `README.md` and `docs/` before making changes.
 
 ## Commands
 - `pnpm dev` — dev server on http://localhost:3000
 - `pnpm check` — lint + typecheck + production build (run before every commit)
+- `pnpm db:migrate` / `pnpm db:studio` — database migrations / browser (needs `.env.local`, see `.env.example`)
 
 ## Where things live
 - `src/components/aea/content.ts` — **all page copy**. Content edits go here, not in components.
 - `src/components/aea/sections.tsx` — page sections (server components).
-- `src/components/aea/{site-nav,forms,reveal,effects}.tsx` — client components (menu, forms, scroll reveal, pointer/count-up effects).
+- `src/components/aea/{site-nav,forms,reveal,effects}.tsx` — client components (menu, join flow, scroll reveal, pointer/count-up effects).
+- `src/lib/{auth,firebase-google,members,email,prisma}.ts` — server-only: Better Auth config, Firebase Google token check, member registration and IDs, Resend emails, Prisma client. `src/app/api/` — route handlers.
+- `prisma/schema.prisma` — database tables; change them with `pnpm db:migrate` and commit the migration. `src/generated/` is generated, don't edit it.
 - `src/components/aea/primitives.tsx` — shared building blocks (`Section`, `Eyebrow`, `Chip`, buttons, type scale).
 - `src/app/globals.css` — design tokens (`--color-aea-*`), breakpoints (`tab:` 810px, `desk:` 1200px) and all custom CSS (`aea-*` utilities, keyframes).
 - `public/{brand,fonts,images}` — logo files, self-hosted fonts, photos.
@@ -30,3 +33,4 @@ Single-page marketing site for AEA Club (All Engineers Association), built with 
 - Every animation must respect `prefers-reduced-motion` (see the block at the end of `globals.css`).
 - Named exports, PascalCase components, 2-space indentation, no `any`.
 - Local links (`/#team`) go through `SmartLink`; external links stay plain anchors.
+- Never print or log members' names or emails (scripts print counts and member IDs). Keep exports of member data out of the repo.

@@ -1,0 +1,117 @@
+// Database schema for the AEA Club site.
+// After changing it: `pnpm db:migrate` (creates a migration) — the client regenerates on its own.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// -----------------------------------------------------------------------------
+// Members
+// -----------------------------------------------------------------------------
+
+/// A club member. Created by the join form (after the visitor verifies their
+/// email) or imported from the old site's MongoDB.
+model Member {
+  id             String    @id @default(uuid()) @db.Uuid
+  /// AEA-YYYY-NNNN, shown to the member and used as their club ID.
+  aeaMemberId    String    @unique @map("aea_member_id")
+  /// The sign-in account, once the member has signed in. Empty for imported
+  /// members until their first sign-in with the same email.
+  userId         String?   @unique @map("user_id")
+  user           User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  name           String
+  email          String    @unique
+  department     String
+  year           String
+  motivation     String?
+  role           String    @default("member") // "member" | "admin"
+  status         String    @default("approved") // "approved" | "pending" | "rejected"
+  githubUsername String?   @map("github_username")
+  /// MongoDB _id of members imported from the old site.
+  legacyMongoId  String?   @unique @map("legacy_mongo_id")
+  joinedAt       DateTime  @default(now()) @map("joined_at")
+  approvedAt     DateTime? @map("approved_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  @@map("members")
+}
+
+/// Last sequence number used per year for AEA-YYYY-NNNN IDs.
+model MemberIdCounter {
+  year    Int @id
+  lastSeq Int @map("last_seq")
+
+  @@map("member_id_counters")
+}
+
+// -----------------------------------------------------------------------------
+// Better Auth (sign-in). Field names follow Better Auth's core schema.
+// -----------------------------------------------------------------------------
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @default(now()) @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+  member        Member?
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now()) @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}

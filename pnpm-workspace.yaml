@@ -1,0 +1,7 @@
+allowBuilds:
+  '@prisma/engines': true
+  esbuild: true
+  prisma: true
+  # Not needed: Firebase Hosting auto-config and a version warning.
+  '@firebase/util': false
+  protobufjs: false

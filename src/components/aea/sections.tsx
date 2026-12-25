@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Fragment, type ReactNode } from "react";
+import { isGoogleSignInEnabled } from "@/lib/auth-config";
 import { cn } from "@/lib/utils";
 import * as c from "./content";
 import { JoinForm } from "./forms";
@@ -253,7 +254,7 @@ export function Departments() {
           <SectionTitle>{d.title}</SectionTitle>
           <p className={text.body}>{d.body}</p>
           <ButtonLink href={c.links.join} variant="secondary">
-            Join the club
+            Join Us
           </ButtonLink>
         </Reveal>
         <Reveal as="ul" delay={0.1} className="aea-stagger flex min-w-0 flex-1 flex-col aea-rule-t">
@@ -467,7 +468,7 @@ export function FinalCta() {
         </p>
         <div className="relative flex max-w-[202px] flex-wrap items-center justify-center gap-3">
           <ButtonLink href={c.links.join} variant="dark">
-            Join the club
+            Join Us
           </ButtonLink>
           <ButtonLink href={c.links.story} variant="secondary">
             Explore AEA
@@ -484,11 +485,18 @@ export function Join() {
   const j = c.join;
   return (
     <Section id="join" className="aea-rule-t [--aea-rule:rgba(255,255,255,0.1)]">
-      <div className="flex flex-col gap-12 desk:flex-row desk:items-start desk:gap-20">
-        <Reveal className="flex flex-col items-start gap-7 desk:w-[560px] desk:shrink-0">
+      {/* Source order is the phone order (intro → form → contact tiles). On desktop the
+          form moves to a right-hand column spanning both rows. */}
+      <div className="grid grid-cols-1 gap-12 desk:grid-cols-[560px_minmax(0,1fr)] desk:grid-rows-[auto_1fr] desk:gap-x-20 desk:gap-y-7">
+        <Reveal className="flex flex-col items-start gap-7">
           <Eyebrow>{j.eyebrow}</Eyebrow>
           <SectionTitle>{j.title}</SectionTitle>
           <p className={cn(text.body, "max-w-[520px]")}>{j.body}</p>
+        </Reveal>
+        <Reveal delay={0.1} className="flex min-w-0 desk:col-start-2 desk:row-span-2 desk:row-start-1 desk:self-start">
+          <JoinForm departments={j.departments} years={j.years} copy={j.form} googleEnabled={isGoogleSignInEnabled} />
+        </Reveal>
+        <Reveal delay={0.15} className="desk:col-start-1 desk:row-start-2 desk:self-start">
           <ul className="grid w-full grid-cols-2 gap-3">
             {j.details.map((d) => (
               <li key={d.label} className={cn("aea-hairline aea-spot flex flex-col gap-1.5 rounded-2xl bg-aea-surface p-4 tab:p-5", d.href && "col-span-2 tab:col-span-1")}>
@@ -506,9 +514,6 @@ export function Join() {
               </li>
             ))}
           </ul>
-        </Reveal>
-        <Reveal delay={0.1} className="flex min-w-0 desk:flex-1">
-          <JoinForm departments={j.departments} years={j.years} />
         </Reveal>
       </div>
     </Section>
@@ -561,7 +566,7 @@ export function SiteFooter() {
           <div className="flex w-full flex-col items-start gap-4 tab:w-[300px]">
             <h3 className={text.cardTitle}>AEA // Entry point</h3>
             <p className={text.body}>Status: open. Access: everyone.</p>
-            <ButtonLink href={c.links.join}>Join the club</ButtonLink>
+            <ButtonLink href={c.links.join}>Join Us</ButtonLink>
           </div>
         </div>
         <div className="h-px w-full bg-white/14" />
@@ -579,8 +584,8 @@ export function SiteFooter() {
         </div>
       </div>
       <div aria-hidden="true" className="w-full [container-type:inline-size]">
-        <p className="text-center font-display text-[calc(100cqw*300/1092)] leading-[0.86] whitespace-nowrap text-white select-none">
-          AEA CLUB
+        <p className="text-center font-display text-[calc(100cqw/10.4)] leading-[0.86] whitespace-nowrap text-white select-none">
+          ALL ENGINEERS ASSOCIATION
         </p>
       </div>
     </footer>

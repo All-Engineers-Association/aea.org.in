@@ -378,3 +378,15 @@ body::after {
     transform: none !important;
   }
 }
+/* Membership card (join form, signed in): navy-to-cobalt fill with a faint blueprint grid */
+.aea-member-card {
+  background: linear-gradient(150deg, #13203f 0%, #0d1422 45%, #0a1020 100%);
+}
+.aea-card-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(120% 90% at 85% 0%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(120% 90% at 85% 0%, #000 20%, transparent 75%);
+}

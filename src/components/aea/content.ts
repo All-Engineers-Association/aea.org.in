@@ -1,10 +1,12 @@
-// All copy shown on the AEA Club site lives here. Edit this file to update the page;
+// All copy shown on the AEA site lives here. Edit this file to update the page;
 // components in this folder only handle layout and behaviour. See docs/CONTENT.md.
 //
 // The hero and "Who we are" photos in /public/images are placeholders —
-// replace them with club photos when available (keep the same filenames, or update `img()` paths).
+// replace them with AEA photos when available (keep the same filenames, or update `img()` paths).
 
-/** Previous club site; still hosts the members-only projects portal. */
+import { DEPARTMENTS, YEARS } from "@/lib/member-options";
+
+/** Previous AEA site; still hosts the members-only projects portal. */
 export const SOURCE = "https://aea-club-website.vercel.app";
 const img = (name: string) => `/images/${name}`;
 
@@ -28,7 +30,7 @@ export const links = {
 export const hero = {
   badge: "All Engineers Association · Siliguri, West Bengal",
   title: "Build what moves tomorrow.",
-  lead: "One club. Every discipline. A living network of engineers turning curiosity into capability — and capability into impact.",
+  lead: "One association. Every discipline. A living network of engineers turning curiosity into capability — and capability into impact.",
   image: { src: img("hero-auditorium.jpg"), alt: "Rows of empty chairs in a dark auditorium" },
   facts: ["500+ minds in motion", "Curious by default", "Built across boundaries", "Ready for what’s next"],
 };
@@ -79,7 +81,7 @@ export const about = {
   eyebrow: "Who we are",
   title: "The room where disciplines collide.",
   body: [
-    "AEA Club is a multidisciplinary engineering community for students who want more than a syllabus.",
+    "The All Engineers Association (AEA) is a multidisciplinary engineering community for students who want more than a syllabus.",
     "We connect mechanical minds with software builders, circuit hackers with civil thinkers, and every curious engineer in between. Through projects, workshops, mentorship, and a little healthy chaos, we make room for ideas to become real.",
   ],
   cta: "See our orbit",
@@ -88,7 +90,7 @@ export const about = {
 
 export const stats = {
   eyebrow: "Why AEA exists",
-  title: "One club. Every discipline. One shared voice.",
+  title: "One association. Every discipline. One shared voice.",
   body: "A living network of engineers turning curiosity into capability — and capability into impact.",
   items: [
     { value: "500+", label: "Engineers in our network" },
@@ -113,7 +115,7 @@ export const team = {
   eyebrow: "People in motion · Leadership",
   title: "The signal is people.",
   body: "Students leading students. Mentors opening doors. A crew that keeps the whole system moving.",
-  cta: "Join the club",
+  cta: "Join Us",
   people: [
     {
       initials: "AD",
@@ -128,7 +130,7 @@ export const team = {
       name: "Md Ayan Sk",
       role: "02 / Vice President",
       tags: ["Research", "Strategy"],
-      bio: "IIT Madras student, IIT Ropar intern. Bringing academic depth and a builder’s instinct to every club initiative.",
+      bio: "IIT Madras student, IIT Ropar intern. Bringing academic depth and a builder’s instinct to every AEA initiative.",
       linkedin: "https://www.linkedin.com/in/md-ayan-sk-16a264322/",
     },
     {
@@ -136,7 +138,7 @@ export const team = {
       name: "Banti Agarwal",
       role: "03 / Secretary",
       tags: ["Systems", "Ops"],
-      bio: "10 SGPA MAKAUT. Keeping the club sharp, coordinated, and ready to move together.",
+      bio: "10 SGPA MAKAUT. Keeping the association sharp, coordinated, and ready to move together.",
       linkedin: "https://www.linkedin.com/in/banti-agarwal-ab6086385/",
     },
     {
@@ -144,14 +146,14 @@ export const team = {
       name: "Mit Sharma",
       role: "04 / Treasurer",
       tags: ["Finance", "Planning"],
-      bio: "Managing the club’s finances with precision and transparency. Every rupee powers great engineering.",
+      bio: "Managing the association’s finances with precision and transparency. Every rupee powers great engineering.",
     },
     {
       initials: "BB",
       name: "Bethin Baishya",
       role: "05 / Event Coordinator",
       tags: ["Events", "Logistics"],
-      bio: "Orchestrating impactful events — from workshops and hackathons to seminars and club drives.",
+      bio: "Orchestrating impactful events — from workshops and hackathons to seminars and membership drives.",
     },
   ] as { initials: string; name: string; role: string; tags: string[]; bio: string; linkedin?: string }[],
 };
@@ -172,15 +174,15 @@ export const roles = {
 export const projects = {
   eyebrow: "Open projects",
   title: "Real engineering, run by members.",
-  body: "Real engineering projects run by AEA Club members. Access is restricted to verified AEA Club members.",
+  body: "Real engineering projects run by AEA members. Access is restricted to verified AEA members.",
   cta: "View all projects",
   items: [
     {
       category: "Web Development",
       status: "Active",
-      title: "AEA Club Web Development",
+      title: "AEA Web Development",
       excerpt:
-        "The official AEA Club website is an open, evolving platform. We are actively looking for members who can contribute to frontend development, UI/UX improvements, accessibility, and ongoing maintenance of the codebase.",
+        "The official AEA website is an open, evolving platform. We are actively looking for members who can contribute to frontend development, UI/UX improvements, accessibility, and ongoing maintenance of the codebase.",
       stack: "HTML · CSS · JS",
       seats: "2 seats open",
     },
@@ -211,16 +213,85 @@ export const join = {
     { label: "Status", value: "Open" },
     { label: "Access", value: "Everyone" },
   ] as { label: string; value: string; href?: string }[],
-  departments: [
-    "Mechanical Engineering",
-    "Computer Science",
-    "Electronics Engineering",
-    "Civil Engineering",
-    "Chemical Engineering",
-    "Aerospace Engineering",
-    "Other",
-  ],
-  years: ["First Year", "Second Year", "Third Year", "Final Year", "Post-Graduate"],
+  // The dropdown options live in src/lib/member-options.ts, because the server checks them too.
+  departments: [...DEPARTMENTS],
+  years: [...YEARS],
+  form: {
+    steps: ["Sign in", "Your details"],
+    signIn: {
+      title: "Join the association",
+      body: "Takes under a minute. No password needed.",
+      google: "Continue with Google",
+      googleSoon: "Coming soon",
+      or: "or continue with email",
+      emailLabel: "Email address",
+      emailPlaceholder: "you@example.com",
+      sendCode: "Email me a code",
+      oldMemberHint: "Joined on the old site? Use the same email — your member ID carries over.",
+      privacy: "We only use your email for your membership.",
+      googleErrors: {
+        popupBlocked: "Your browser blocked the Google window. Allow pop-ups for this site and try again.",
+        unauthorizedDomain: "Google sign-in isn’t enabled for this address yet. Use your email instead.",
+        failed: "Google sign-in didn’t work. Try again, or use your email.",
+      },
+    },
+    code: {
+      title: "Check your inbox",
+      body: "We sent a 6-digit code to",
+      changeEmail: "Change",
+      label: "6-digit code",
+      verify: "Verify and continue",
+      resend: "Resend code",
+      // "{s}" is replaced with the seconds left.
+      resendIn: "Resend in {s}s",
+      resent: "New code sent.",
+      hint: "The code expires in 10 minutes. Can’t find it? Check your spam folder.",
+      errors: {
+        INVALID_OTP: "That code isn’t right. Check it and try again.",
+        OTP_EXPIRED: "That code has expired. Send yourself a new one.",
+        TOO_MANY_ATTEMPTS: "Too many tries. Send yourself a new code.",
+      },
+    },
+    details: {
+      title: "Tell us about you",
+      signedInAs: "Signed in as",
+      nameLabel: "Full name",
+      namePlaceholder: "Full name",
+      departmentLabel: "Department",
+      yearLabel: "Year of study",
+      messageLabel: "Message",
+      messagePlaceholder: "Why do you want to join AEA? (optional)",
+      submit: "Join AEA ↗",
+    },
+    done: {
+      // "{name}" is replaced with the member's first name.
+      welcomeTitle: "Welcome to AEA, {name}",
+      welcomeBody: "You’re in. We’ve emailed your member ID to you as well.",
+      memberTitle: "Welcome back, {name}",
+      memberBody: "Your membership is active. Here’s your card.",
+      card: {
+        org: "All Engineers Association",
+        kind: "Member",
+        status: "Active",
+        idLabel: "Member ID",
+        nameLabel: "Name",
+        departmentLabel: "Department",
+        yearLabel: "Year",
+        sinceLabel: "Member since",
+      },
+      copyId: "Copy ID",
+      copied: "Copied",
+      exploreLabel: "Explore",
+      next: [
+        { label: "Upcoming events", href: "/#events" },
+        { label: "Member projects", href: "/#projects" },
+        { label: "Meet the team", href: "/#team" },
+      ],
+      signOut: "Sign out",
+    },
+    working: "One moment…",
+    genericError: "Something went wrong. Please try again.",
+  },
 };
 
 export const footer = {
@@ -231,5 +302,5 @@ export const footer = {
     { label: "Siliguri, West Bengal" },
   ] as { label: string; href?: string }[],
   motto: "Unite ✦ Build ✦ Rise ✦ Lead",
-  copyright: "© 2026 AEA Club",
+  copyright: "© 2026 All Engineers Association",
 };

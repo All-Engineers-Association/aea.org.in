@@ -67,6 +67,20 @@ jobs:
       - name: Pull Vercel project settings
         run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
 
+      # Applies new migrations from prisma/migrations with the production database
+      # variables pulled above. Skipped until DATABASE_URL is set on Vercel.
+      - name: Apply database migrations
+        run: |
+          set -a
+          . .vercel/.env.production.local
+          set +a
+          if [ -z "${DATABASE_URL:-}" ]; then
+            echo "DATABASE_URL isn't set on Vercel yet; skipping migrations."
+            exit 0
+          fi
+          pnpm install --frozen-lockfile
+          pnpm db:deploy
+
       - name: Build
         run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
 

@@ -4,7 +4,7 @@
 
 # aea.org.in
 
-Official website of **AEA Club — All Engineers Association**, Siliguri, West Bengal.
+Official website of the **All Engineers Association (AEA)**, Siliguri, West Bengal.
 *Voice of Engineers. Built for what's next.*
 
 </div>
@@ -13,13 +13,16 @@ Official website of **AEA Club — All Engineers Association**, Siliguri, West B
 
 ## Overview
 
-A single-page site that introduces the club, its six engineering departments, upcoming events, leadership, open roles and member projects, and lets students apply to join.
+A single-page site that introduces the association, its six engineering departments, upcoming events, leadership, open roles and member projects, and lets students join: they verify their email with a one-time code (or Google) and get an AEA member ID straight away.
 
 | | |
 |---|---|
 | **Framework** | [Next.js 16](https://nextjs.org) (App Router) · React 19 · TypeScript (strict) |
 | **Styling** | [Tailwind CSS v4](https://tailwindcss.com) with custom design tokens |
 | **Fonts** | Anton (display) and Geist (text), self-hosted via `next/font/local` |
+| **Data** | PostgreSQL (Prisma Postgres) through [Prisma ORM 7](https://www.prisma.io/orm) |
+| **Sign-in** | [Better Auth](https://www.better-auth.com) — email one-time code; Google through [Firebase Authentication](https://firebase.google.com/docs/auth) |
+| **Email** | [Resend](https://resend.com) |
 | **Hosting** | [Vercel](https://vercel.com), deployed from GitHub Actions on every push to `main` |
 
 ## Getting started
@@ -29,11 +32,18 @@ Requirements: **Node.js 24+** and **pnpm 11** (`corepack enable` will pick up th
 ```bash
 git clone https://github.com/All-Engineers-Association/aea.org.in.git
 cd aea.org.in
-pnpm install
+pnpm install          # also generates the Prisma client
+cp .env.example .env.local
+```
+
+Fill in `.env.local` (each variable is explained there). For the join form you need a PostgreSQL database — a free [Prisma Postgres](https://www.prisma.io/postgres) database, or a local PostgreSQL — and `BETTER_AUTH_SECRET`. Google (Firebase) and Resend are optional locally: without `RESEND_API_KEY`, sign-in codes are printed in the `pnpm dev` terminal.
+
+```bash
+pnpm db:migrate       # create the tables
 pnpm dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000. The rest of the page works without a database.
 
 ### Scripts
 
@@ -45,12 +55,18 @@ Open http://localhost:3000.
 | `pnpm lint` | ESLint |
 | `pnpm typecheck` | TypeScript, no emit |
 | `pnpm check` | Lint + typecheck + build — run before every commit (CI runs this too) |
+| `pnpm db:migrate` | After editing `prisma/schema.prisma`: create a migration and apply it to your database |
+| `pnpm db:deploy` | Apply committed migrations (CI does this before each production deploy) |
+| `pnpm db:studio` | Browse the database in Prisma Studio |
+| `pnpm import:members` | Import members from the old site's MongoDB export — see [Members](#members) |
 
 ## Project structure
 
 ```
 src/
   app/
+    api/auth/[...all]/  # Better Auth endpoints (codes, Google, session, sign-out)
+    api/members/        # me (current membership), register (join form)
     layout.tsx          # <html>, fonts, metadata (title, description, icons, Open Graph)
     page.tsx            # Composes the page from sections
     globals.css         # Design tokens, breakpoints, custom utilities, animations
@@ -58,12 +74,27 @@ src/
     content.ts          # ALL page copy — edit text here
     sections.tsx        # Hero, Departments, Events, Team, Roles, Projects, Join, Footer…
     site-nav.tsx        # Fixed top nav + mobile menu (client)
-    forms.tsx           # Join form (client)
+    forms.tsx           # Join flow: email code / Google → details → member ID (client)
     reveal.tsx          # Scroll-reveal wrapper (client)
     effects.tsx         # Cursor spotlight/tilt, count-up, scroll progress (client)
     primitives.tsx      # Section, Eyebrow pill, Chip, buttons, type scale
     icons.tsx           # Decorative SVGs and menu icons
-  lib/utils.ts          # cn() class-name helper
+  lib/
+    auth.ts             # Better Auth server config
+    firebase-google.ts  # Google sign-in: checks the Firebase token, starts a Better Auth session
+    firebase-client.ts  # Opens Google's popup through Firebase (loaded on click)
+    auth-client.ts      # Better Auth browser client
+    members.ts          # Registration, member IDs, linking accounts to members
+    member-options.ts   # Departments and years (form, API and import share these)
+    email.ts            # Resend emails (sign-in code, welcome)
+    prisma.ts           # Database client
+    utils.ts            # cn() class-name helper
+  generated/prisma/     # Generated Prisma client (gitignored)
+prisma/
+  schema.prisma         # Database tables
+  migrations/           # SQL migrations, applied in order
+scripts/
+  import-legacy-members.ts
 public/
   brand/                # Logo lockup, round badge, favicon
   fonts/                # Anton + Geist woff2
@@ -88,6 +119,10 @@ Production: **https://aeaorgin.vercel.app** (Vercel project `aea.org.in` under *
 
 > Why not Vercel's built-in GitHub integration? This repo is private and owned by an organization, which Vercel's free Hobby plan can't connect. Deploying from GitHub Actions avoids that; switching to the native integration would require Vercel Pro or a public repo.
 
+Before deploying, the workflow applies any new database migrations (`pnpm db:deploy`) using the production variables from Vercel. It skips this step while `DATABASE_URL` isn't set there.
+
+**Environment variables on Vercel** (*Settings → Environment Variables*, Production): `DATABASE_URL` (pooled), `DIRECT_DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `RESEND_API_KEY`, `EMAIL_FROM`, and the four `NEXT_PUBLIC_FIREBASE_*` values for Google sign-in (redeploy after changing those: they are built into the page). See `.env.example` for what each one is.
+
 **Setup (already done — only needed if it breaks):**
 
 - Repository secret `VERCEL_TOKEN`: a token from https://vercel.com/account/tokens, scoped to *Ayush CH's projects*. Add or rotate it with `gh secret set VERCEL_TOKEN --repo All-Engineers-Association/aea.org.in`.
@@ -103,9 +138,25 @@ vercel deploy --prod
 
 ## Known limitations
 
-- **The join form doesn't send anywhere yet.** It validates in the browser and shows a confirmation, but there is no backend. Wire `onSubmit` in `src/components/aea/forms.tsx` to a service (Formspree, a Google Apps Script, a Next.js route handler, etc.) before relying on it.
-- **Placeholder photos.** `public/images/hero-auditorium.jpg` and `about-mingling.jpg` are stock event photos, not AEA's. Replace them with club photos (see docs/CONTENT.md).
+- **Placeholder photos.** `public/images/hero-auditorium.jpg` and `about-mingling.jpg` are stock event photos, not AEA's. Replace them with AEA photos (see docs/CONTENT.md).
 - **Projects** link out to the members-only portal on the previous site (`aea-club-website.vercel.app/projects.html`).
+
+## Members
+
+Joining has no approval step. A visitor verifies their email (6-digit code, or Google), fills in name, department, year and an optional message, and is a member at once with an ID like `AEA-2026-0099`. IDs are numbered per year without gaps, and a welcome email repeats the ID.
+
+**Google sign-in** runs through Firebase Authentication, but only for the Google popup. The browser gets a Firebase ID token and sends it to `/api/auth/sign-in/firebase-google`, which checks it against Google's public keys (project, issuer, signature, a sign-in from the last 5 minutes, a verified email) and starts the same Better Auth session that email codes do. Firebase keeps no session and stores nothing we rely on; users, accounts and sessions all live in Postgres. Setup: in the Firebase console, enable *Authentication → Sign-in method → Google*, add the site's domains under *Authentication → Settings → Authorized domains*, register a web app, and copy its config into the `NEXT_PUBLIC_FIREBASE_*` variables.
+
+Members imported from the old site keep their IDs. The first time they sign in with the same email, their account is linked to the existing record, so they are not asked to join again.
+
+**Importing from the old site (MongoDB).** Export the `members` collection (`mongoexport --db aeaclub --collection members --jsonArray`), then:
+
+```bash
+pnpm import:members path/to/members.json --exclude AEA-2026-0082,AEA-2026-0083   # dry run: checks and counts
+pnpm import:members path/to/members.json --exclude AEA-2026-0082,AEA-2026-0083 --apply
+```
+
+The dry run validates every record and prints counts and member IDs only — never names or emails. `--apply` writes everything in one transaction, skips members already in the database (so it is safe to re-run), turns `pending` members into approved ones, and moves the ID counter past the highest ID the old site issued, including excluded ones. Keep the export file out of the repository, and delete it once the import is checked: it contains members' personal data.
 
 ## Contributing
 
@@ -117,4 +168,4 @@ Questions: **supportaeac@gmail.com**
 
 ## License
 
-Code is released under the [MIT License](LICENSE) (the project was bootstrapped from an MIT-licensed Next.js template, whose notice is retained). Fonts are licensed under the SIL Open Font License. The AEA name and logo belong to AEA Club and are not covered by the code license.
+Code is released under the [MIT License](LICENSE) (the project was bootstrapped from an MIT-licensed Next.js template, whose notice is retained). Fonts are licensed under the SIL Open Font License. The AEA name and logo belong to the All Engineers Association and are not covered by the code license.

@@ -41,7 +41,7 @@ export const event = {
 };
 ```
 
-The "Get notified" button opens an email to the club address with a pre-filled subject — update `links.notify` if the event name changes.
+The "Get notified" button opens an email to the AEA address with a pre-filled subject — update `links.notify` if the event name changes.
 
 ### Add, remove or edit a team member
 
@@ -78,9 +78,9 @@ The grid shows 5 columns on desktop, 3 on tablet, and a swipeable carousel on ph
 
 ### Join form options
 
-`join.departments` and `join.years` populate the two dropdowns. `join.details` are the four info tiles beside the form; give a tile an `href` to make it a link (it then spans the full width on phones).
+The two dropdowns come from `DEPARTMENTS` and `YEARS` in `src/lib/member-options.ts` — edit them there, because the server checks submissions against the same lists. Every label, heading and message in the join flow is in `join.form`. `join.details` are the four info tiles beside the form; give a tile an `href` to make it a link (it then spans the full width on phones).
 
-> The form does not submit anywhere yet — see "Known limitations" in the README.
+> Signing in and joining need a database — see "Getting started" and "Members" in the README.
 
 ### Navigation
 
