@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # "Run workflow" button on the Actions tab: a fresh production deploy with the
+  # current Vercel environment variables (Vercel's own Redeploy can't do this for
+  # prebuilt deployments).
+  workflow_dispatch:
 
 # Never run two production deploys at once; a newer push cancels an older queued one.
 concurrency:
@@ -39,7 +43,7 @@ jobs:
   # so the deploy runs here through the Vercel CLI instead.
   deploy:
     needs: check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
