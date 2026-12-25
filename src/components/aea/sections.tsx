@@ -180,16 +180,31 @@ export function About() {
             {a.cta}
           </ButtonLink>
         </div>
-        <figure className="relative h-[280px] w-full overflow-hidden rounded-[20px] tab:h-[420px] desk:h-[520px] desk:flex-1">
+        <div className="aea-member-card relative flex w-full flex-col items-center justify-center gap-6 overflow-hidden rounded-[20px] px-5 py-10 text-center tab:h-[420px] tab:gap-8 desk:h-[520px] desk:flex-1">
+          <div aria-hidden="true" className="aea-card-grid pointer-events-none absolute inset-0" />
           <Image
-            src={a.image.src}
-            alt={a.image.alt}
-            fill
-            sizes="(min-width: 1200px) 544px, 100vw"
-            className="object-cover grayscale"
+            src="/brand/logo-badge.png"
+            alt=""
+            width={112}
+            height={112}
+            className="relative size-20 rounded-full shadow-[0_0_0_8px_rgba(198,244,50,0.08),0_0_60px_rgba(51,85,255,0.35)] tab:size-28"
           />
-          <div aria-hidden="true" className="absolute inset-0 bg-aea-cobalt opacity-55 mix-blend-color" />
-        </figure>
+          <p className="relative font-display text-[34px] leading-[0.95] text-white uppercase tab:text-[44px]">
+            {a.visual.title}
+            <br />
+            <span className="text-aea-accent">{a.visual.subtitle}</span>
+          </p>
+          <ul className="relative grid w-full max-w-[420px] grid-cols-2 gap-2 tab:grid-cols-3">
+            {c.departments.items.map((d) => (
+              <li
+                key={d.name}
+                className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-2 text-[12px] leading-[1.3] font-medium whitespace-nowrap text-white/85 tab:text-[13px]"
+              >
+                {d.name}
+              </li>
+            ))}
+          </ul>
+        </div>
       </Reveal>
     </Section>
   );
@@ -290,13 +305,30 @@ export function Event() {
         }
         asideClassName="tab:w-[460px] tab:shrink"
       />
-      <Reveal delay={0.1} className="aea-stagger grid grid-cols-1 gap-6 tab:grid-cols-2 tab:gap-8">
+      <Reveal delay={0.1} className="aea-stagger grid grid-cols-1 gap-6 tab:grid-cols-3 tab:gap-8">
         {e.details.map((d) => (
           <div key={d.label} className="flex flex-col gap-2 aea-rule-t [--aea-rule:rgba(198,244,50,0.6)] pt-5 tab:gap-3 tab:pt-6">
             <p className={cn(text.label, "text-aea-accent")}>{d.label}</p>
             <p className={cn(text.displaySm, "text-white")}>{d.value}</p>
           </div>
         ))}
+      </Reveal>
+      <Reveal delay={0.15} className="flex flex-col gap-4">
+        <p className={cn(text.label, "text-aea-muted")}>{e.past.label}</p>
+        <ul className="grid grid-cols-1 gap-3 tab:grid-cols-2 desk:grid-cols-3">
+          {e.past.items.map((p) => (
+            <li
+              key={p.title}
+              className="aea-hairline flex flex-col gap-3 rounded-[20px] bg-aea-surface p-5 [--aea-line:rgba(255,255,255,0.1)] tab:p-6"
+            >
+              <span className="w-fit rounded-full bg-white/8 px-3 py-1 text-[11px] leading-[1.3] font-semibold tracking-[0.12em] text-aea-muted uppercase">
+                {p.kind}
+              </span>
+              <h3 className="text-[20px] leading-[1.2] font-semibold text-white tab:text-[22px]">{p.title}</h3>
+              <p className="text-[14px] leading-[1.5] text-aea-muted">{p.body}</p>
+            </li>
+          ))}
+        </ul>
       </Reveal>
     </Section>
   );
@@ -398,7 +430,10 @@ export function Roles() {
           >
             <span className="font-display text-[28px] leading-none text-aea-accent tab:text-[40px]">{String(i + 1).padStart(2, "0")}</span>
             <div className="flex flex-col gap-2">
-              <h3 className="text-[17px] leading-[1.25] font-semibold text-white tab:text-[24px]">{item.title}</h3>
+              <h3 className="flex flex-col text-[17px] leading-[1.25] font-semibold text-white tab:text-[24px]">
+                {item.title}
+                <span className="text-[13px] leading-[1.4] font-medium text-aea-muted tab:text-[15px]">Department</span>
+              </h3>
               <p className="text-[12px] leading-[1.45] text-aea-muted tab:text-[14px]">{item.tags}</p>
             </div>
           </SmartLink>
@@ -584,8 +619,8 @@ export function SiteFooter() {
         </div>
       </div>
       <div aria-hidden="true" className="w-full [container-type:inline-size]">
-        <p className="text-center font-display text-[calc(100cqw/10.4)] leading-[0.86] whitespace-nowrap text-white select-none">
-          ALL ENGINEERS ASSOCIATION
+        <p className="text-center font-display text-[calc(100cqw*300/1092)] leading-[0.86] whitespace-nowrap text-white select-none">
+          AEA
         </p>
       </div>
     </footer>

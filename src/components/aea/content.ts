@@ -24,7 +24,7 @@ export const links = {
   departments: "/#departments",
   projects: `${SOURCE}/projects.html`,
   email: "mailto:supportaeac@gmail.com",
-  notify: "mailto:supportaeac@gmail.com?subject=Tech%20Latent%20updates",
+  notify: "mailto:supportaeac@gmail.com?subject=Vision%20to%20Venture%20updates",
 };
 
 export const hero = {
@@ -85,7 +85,7 @@ export const about = {
     "We connect mechanical minds with software builders, circuit hackers with civil thinkers, and every curious engineer in between. Through projects, workshops, mentorship, and a little healthy chaos, we make room for ideas to become real.",
   ],
   cta: "See our orbit",
-  image: { src: img("about-mingling.jpg"), alt: "People mingling at an indoor event with warm lighting" },
+  visual: { title: "Six disciplines.", subtitle: "One association." },
 };
 
 export const stats = {
@@ -102,13 +102,18 @@ export const stats = {
 
 export const event = {
   eyebrow: "On the radar · Upcoming event",
-  title: "Tech Latent",
-  body: "A stage for the ideas, projects, demos, and weird little experiments that make engineering worth doing. Bring what you’re building.",
+  title: "Vision to Venture",
+  body: "A webinar with startup founder Abhishek Gupta on taking an idea from a vision to a real venture. Bring your questions.",
   cta: "Get notified",
   details: [
-    { label: "When", value: "TBA · 2026" },
-    { label: "Format", value: "Showcase + live demos" },
+    { label: "Format", value: "Webinar" },
+    { label: "Speaker", value: "Abhishek Gupta" },
+    { label: "When", value: "Date TBA" },
   ],
+  past: {
+    label: "Past events",
+    items: [{ title: "Google Gemini Session", kind: "Session", body: "A session on Google’s Gemini AI models." }],
+  },
 };
 
 export const team = {
@@ -159,15 +164,15 @@ export const team = {
 };
 
 export const roles = {
-  eyebrow: "Find your frequency",
+  eyebrow: "Find your team",
   title: "There’s a place for your signal.",
-  body: "Open roles for the people who want to shape what AEA becomes next.",
+  body: "Five departments run AEA. Pick the one that fits how you like to work.",
   items: [
-    { title: "Technical Lead", tags: "Projects · Workshops · Mentoring" },
-    { title: "Events Architect", tags: "Planning · Logistics · Creativity" },
-    { title: "Media & Comms", tags: "Content · Reels · Branding" },
-    { title: "Design Director", tags: "Figma · Visuals · Systems" },
-    { title: "Partnerships", tags: "Networking · Sponsors · Comms" },
+    { title: "Technical", tags: "Projects · Workshops · Mentoring" },
+    { title: "Management", tags: "Planning · Events · Operations" },
+    { title: "PR", tags: "Outreach · Community · Communications" },
+    { title: "Media", tags: "Content · Design · Reels" },
+    { title: "Corporate", tags: "Sponsors · Industry · Partnerships" },
   ],
 };
 
