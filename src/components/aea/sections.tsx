@@ -187,8 +187,9 @@ export function About() {
             alt={a.image.alt}
             fill
             sizes="(min-width: 1200px) 544px, 100vw"
-            className="object-cover object-[30%_50%]"
+            className="object-cover object-[30%_50%] grayscale"
           />
+          <div aria-hidden="true" className="absolute inset-0 bg-aea-cobalt opacity-55 mix-blend-color" />
         </figure>
       </Reveal>
     </Section>
