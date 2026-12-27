@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import Image from "next/image";
 import { Fragment, type ReactNode } from "react";
 import { isGoogleSignInEnabled } from "@/lib/auth-config";
@@ -317,19 +319,55 @@ export function Event() {
       </div>
       <Reveal delay={0.15} className="flex flex-col gap-4">
         <p className={cn(text.label, "text-aea-muted")}>{e.past.label}</p>
-        <ul className="grid grid-cols-1 gap-3 tab:grid-cols-2 desk:grid-cols-3">
-          {e.past.items.map((p) => (
-            <li
-              key={p.title}
-              className="aea-hairline flex flex-col gap-3 rounded-[20px] bg-aea-surface p-5 [--aea-line:rgba(255,255,255,0.1)] tab:p-6"
-            >
-              <span className="w-fit rounded-full bg-white/8 px-3 py-1 text-[11px] leading-[1.3] font-semibold tracking-[0.12em] text-aea-muted uppercase">
-                {p.kind}
-              </span>
-              <h3 className="text-[20px] leading-[1.2] font-semibold text-white tab:text-[22px]">{p.title}</h3>
-              <p className="text-[14px] leading-[1.5] text-aea-muted">{p.body}</p>
-            </li>
-          ))}
+        <ul className="grid grid-cols-1 gap-4 tab:grid-cols-2 tab:gap-5 desk:grid-cols-3">
+          {e.past.items.map((p) => {
+            const hasImage = p.image ? existsSync(path.join(process.cwd(), "public", p.image.src.replace(/^\/+/, ""))) : false;
+            return (
+              <li
+                key={p.title}
+                className="aea-hairline aea-spot group/card flex flex-col gap-4 rounded-[20px] bg-aea-surface p-5 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.8)] [--aea-line:rgba(255,255,255,0.16)] hover:bg-aea-surface-hover tab:p-6"
+              >
+                {p.image ? (
+                  hasImage ? (
+                    <div className="overflow-hidden rounded-[14px] bg-aea-bg">
+                      <Image
+                        src={p.image.src}
+                        alt={p.image.alt}
+                        width={1022}
+                        height={1280}
+                        sizes="(min-width: 1200px) 420px, (min-width: 810px) 50vw, 100vw"
+                        className="h-auto w-full"
+                      />
+                    </div>
+                  ) : (
+                    <div className="flex aspect-[4/5] w-full flex-col items-center justify-center gap-1 rounded-[14px] border border-dashed border-white/15 bg-aea-bg/60 p-4 text-center">
+                      <span className={cn(text.label, "text-aea-muted")}>Event image</span>
+                      <code className={cn(text.small, "text-aea-muted/80")}>{`public${p.image.src}`}</code>
+                    </div>
+                  )
+                ) : null}
+                <span className={cn(text.label, "w-fit rounded-full bg-white/8 px-3 py-1 text-aea-accent")}>
+                  {p.kind}
+                </span>
+                <div className="flex flex-col gap-2">
+                  <h3 className={cn(text.cardTitle, "transition-colors duration-300 group-hover/card:text-aea-accent-bright")}>
+                    {p.title}
+                  </h3>
+                  <p className={text.body}>{p.body}</p>
+                </div>
+                {p.details?.length ? (
+                  <dl className="mt-auto grid grid-cols-2 gap-x-4 gap-y-4 aea-rule-t [--aea-rule:rgba(255,255,255,0.12)] pt-4">
+                    {p.details.map((d) => (
+                      <div key={d.label} className="flex flex-col gap-1">
+                        <dt className={cn(text.label, "text-aea-accent")}>{d.label}</dt>
+                        <dd className={text.itemTitle}>{d.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null}
+              </li>
+            );
+          })}
         </ul>
       </Reveal>
     </Section>

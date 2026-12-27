@@ -125,7 +125,23 @@ export const event = {
   },
   past: {
     label: "Past events",
-    items: [{ title: "Google Gemini Session", kind: "Session", body: "A session on Google’s Gemini AI models." }],
+    items: [
+      {
+        title: "Google Gemini Session",
+        kind: "Session",
+        body: "An insightful session exploring the features and capabilities of Google's Gemini AI models.",
+        details: [
+          { label: "Date", value: "28th Nov 2026" },
+          { label: "Time", value: "6:30 PM onwards" },
+          { label: "Speaker", value: "Shaurya Chauhan", note: "Google Student Ambassador" },
+          { label: "Format", value: "Online Webinar" },
+        ],
+        image: {
+          src: img("event-google-gemini-session.jpg"),
+          alt: "Google Gemini Session — Online Webinar with Shaurya Chauhan on 28th November 2026, 6:30 PM onwards",
+        },
+      },
+    ],
   },
 };
 
